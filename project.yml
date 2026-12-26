@@ -1,0 +1,19 @@
+name: EfektVR
+options:
+  bundleIdPrefix: com.kemal
+targets:
+  EfektVR:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [App.swift, Effects.swift]
+    info:
+      path: Info.plist
+      properties:
+        NSCameraUsageDescription: Kamera görüntüsünü efektlerle göstermek için.
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeRight]
+    settings:
+      SWIFT_VERSION: "5.0"
+      TARGETED_DEVICE_FAMILY: "1"

@@ -1,0 +1,15 @@
+workflows:
+  efektvr:
+    name: EfektVR IPA
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Proje oluştur
+        script: which xcodegen || brew install xcodegen; xcodegen
+      - name: Derle
+        script: xcodebuild -project EfektVR.xcodeproj -target EfektVR -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/out" build
+      - name: IPA paketle
+        script: mkdir Payload && cp -r out/Release-iphoneos/EfektVR.app Payload/ && zip -r EfektVR.ipa Payload
+    artifacts:
+      - EfektVR.ipa
